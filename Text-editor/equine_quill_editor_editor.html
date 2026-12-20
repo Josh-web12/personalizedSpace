@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equine Quill ✦ Cozy Equestria Text Editor</title>
+    <link rel="stylesheet" href="../reset.css">
+    <link rel="stylesheet" href="equine_quill_editor_editor-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Jersey+10&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Roboto+Mono:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Ambient starlight & background -->
+    <div id="starlight-canvas" aria-hidden="true"></div>
+    <img src="../Video/equestria_background.svg" id="back-image" alt="">
+
+    <!-- Floating Navigation Pill matching site aesthetic -->
+    <nav id="nav-bar" aria-label="Primary navigation">
+        <img src="../Video/Untitled.svg" id="logo" alt="Logo">
+        <a id="home-link" href="../index.html">Home</a>
+        <span class="nav-sep">✦</span>
+        <a id="rants-link" href="rants.html">Rants</a>
+    </nav>
+
+    <!-- Main Editor App Shell -->
+    <main class="editor-shell">
+        <!-- Top Header & Document Title Bar -->
+        <header class="editor-header">
+            <div class="brand-cluster">
+                <span class="cutie-mark" aria-hidden="true">✧</span>
+                <div class="title-group">
+                    <input type="text" id="doc-title" value="Untitled Scroll" aria-label="Document title" spellcheck="false">
+                    <div class="doc-meta">
+                        <span id="save-status" class="save-badge">✦ Saved to Saddlebag</span>
+                        <span class="meta-dot">•</span>
+                        <span id="last-edited">Just now</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <!-- Equestria Element / Theme Selector -->
+                <div class="theme-switcher" role="group" aria-label="Harmony theme selector">
+                    <button type="button" class="theme-pill is-active" data-theme="twilight" title="Twilight Starlight">🌙 Twilight</button>
+                    <button type="button" class="theme-pill" data-theme="celestia" title="Celestia Sunbeam">☀️ Celestia</button>
+                    <button type="button" class="theme-pill" data-theme="fluttershy" title="Fluttershy Meadow">🦋 Meadow</button>
+                </div>
+
+                <button type="button" id="focus-mode-btn" class="magic-btn ghost" title="Toggle Cozy Focus Mode (F11)">
+                    <span aria-hidden="true">🕯️</span>
+                    <span>Cozy Focus</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- File & Quick Actions Bar -->
+        <div class="menubar" role="toolbar" aria-label="Document file actions">
+            <div class="menu-group">
+                <button type="button" id="new-doc-btn" class="menu-item" title="New blank scroll">📄 New</button>
+                <button type="button" id="open-doc-btn" class="menu-item" title="Open .txt, .md, or .html file">📂 Open</button>
+                <input type="file" id="open-file-input" accept=".txt,.md,.html,.htm" hidden>
+                <button type="button" id="save-txt-btn" class="menu-item" title="Download as Plain Text (.txt)">📜 .TXT</button>
+                <button type="button" id="save-md-btn" class="menu-item" title="Download as Markdown (.md)">✨ .MD</button>
+                <button type="button" id="save-html-btn" class="menu-item" title="Download as Styled Scroll (.html)">🏰 .HTML</button>
+                <button type="button" id="print-btn" class="menu-item" title="Print or Save as PDF">🖨️ Print</button>
+            </div>
+
+            <div class="menu-group">
+                <button type="button" id="toggle-find-btn" class="menu-item" title="Find & Replace (Ctrl+F)">🔍 Find &amp; Replace</button>
+                <button type="button" id="toggle-notes-btn" class="menu-item" title="Toggle Cozy Scratchpad &amp; Goals">🪶 Scratchpad</button>
+            </div>
+        </div>
+
+        <!-- Rich Formatting Ribbon -->
+        <div class="formatting-toolbar" role="toolbar" aria-label="Text formatting tools">
+            <!-- Undo / Redo -->
+            <div class="tool-cluster">
+                <button type="button" class="tool-btn" data-cmd="undo" title="Undo (Ctrl+Z)">↩</button>
+                <button type="button" class="tool-btn" data-cmd="redo" title="Redo (Ctrl+Y)">↪</button>
+            </div>
+
+            <span class="tool-divider" aria-hidden="true"></span>
+
+            <!-- Typography -->
+            <div class="tool-cluster">
+                <select id="block-format" class="tool-select" aria-label="Paragraph style" title="Heading or Paragraph">
+                    <option value="P">Normal Scroll</option>
+                    <option value="H1">Chapter Title (H1)</option>
+                    <option value="H2">Section Header (H2)</option>
+                    <option value="H3">Sub-heading (H3)</option>
+                    <option value="BLOCKQUOTE">Royal Quote</option>
+                    <option value="PRE">Spell Code Block</option>
+                </select>
+
+                <select id="font-family-select" class="tool-select" aria-label="Font family" title="Font Style">
+                    <option value='"Roboto Mono", monospace'>Roboto Mono</option>
+                    <option value='"Playfair Display", serif'>Royal Serif</option>
+                    <option value='"Jersey 10", sans-serif'>Pixel Jersey</option>
+                    <option value='Georgia, serif'>Storybook</option>
+                </select>
+
+                <select id="font-size-select" class="tool-select compact" aria-label="Font size" title="Font Size">
+                    <option value="2">Small</option>
+                    <option value="3" selected>Normal</option>
+                    <option value="4">Medium</option>
+                    <option value="5">Large</option>
+                    <option value="6">Grand</option>
+                </select>
+            </div>
+
+            <span class="tool-divider" aria-hidden="true"></span>
+
+            <!-- Inline Marks -->
+            <div class="tool-cluster">
+                <button type="button" class="tool-btn" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+                <button type="button" class="tool-btn" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+                <button type="button" class="tool-btn" data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+                <button type="button" class="tool-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+                <button type="button" id="highlight-btn" class="tool-btn" title="Pastel Glow Highlight">🖍️</button>
+                <label class="color-picker-wrap" title="Ink Color">
+                    <span aria-hidden="true">✒️</span>
+                    <input type="color" id="ink-color-picker" value="#c1ffff" aria-label="Ink color">
+                </label>
+            </div>
+
+            <span class="tool-divider" aria-hidden="true"></span>
+
+            <!-- Alignment & Lists -->
+            <div class="tool-cluster">
+                <button type="button" class="tool-btn" data-cmd="justifyLeft" title="Align Left">⇤</button>
+                <button type="button" class="tool-btn" data-cmd="justifyCenter" title="Center Align">⇔</button>
+                <button type="button" class="tool-btn" data-cmd="justifyRight" title="Align Right">⇥</button>
+                <button type="button" class="tool-btn" data-cmd="insertUnorderedList" title="Starlight Bullet List">•≡</button>
+                <button type="button" class="tool-btn" data-cmd="insertOrderedList" title="Numbered List">1≡</button>
+            </div>
+
+            <span class="tool-divider" aria-hidden="true"></span>
+
+            <!-- Magical Inserts: Link, Image, Divider, Emoji/Kaomoji -->
+            <div class="tool-cluster toolbar-relative">
+                <button type="button" id="insert-link-btn" class="tool-btn" title="Insert Link">🔗</button>
+                <button type="button" id="insert-image-btn" class="tool-btn" title="Insert Image">🖼️</button>
+                <input type="file" id="editor-image-input" accept="image/*" hidden>
+                <button type="button" id="insert-hr-btn" class="tool-btn" title="Insert Celestial Divider">〰️</button>
+                <button type="button" id="emoji-toggle-btn" class="tool-btn pill-accent" aria-expanded="false" aria-controls="emoji-popover" title="Insert Kaomoji &amp; Emojis">
+                    <span>✦</span>
+                    <span class="btn-tiny-label">Charm</span>
+                </button>
+                <button type="button" class="tool-btn" data-cmd="removeFormat" title="Clear Formatting">🧹</button>
+
+                <!-- Emoji & Kaomoji Popover -->
+                <div id="emoji-popover" class="emoji-popover" role="dialog" aria-label="Charm &amp; Kaomoji Picker" hidden>
+                    <div id="emoji-tabs" class="emoji-tabs" role="tablist"></div>
+                    <div id="emoji-grid" class="emoji-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collapsible Find & Replace Drawer -->
+        <section id="find-replace-bar" class="find-drawer" aria-label="Find and Replace" hidden>
+            <div class="find-inputs">
+                <input type="text" id="find-input" placeholder="Find spell or word..." aria-label="Find text">
+                <input type="text" id="replace-input" placeholder="Replace with..." aria-label="Replace text">
+            </div>
+            <div class="find-actions">
+                <span id="find-count" class="find-count">0 matches</span>
+                <button type="button" id="find-next-btn" class="mini-pill">Next</button>
+                <button type="button" id="replace-one-btn" class="mini-pill">Replace</button>
+                <button type="button" id="replace-all-btn" class="mini-pill accent">Replace All</button>
+                <button type="button" id="close-find-btn" class="mini-pill close" aria-label="Close find bar">✕</button>
+            </div>
+        </section>
+
+        <!-- Workspace Grid: Parchment Canvas + Optional Cozy Side Drawer -->
+        <div class="workspace-grid">
+            <section class="parchment-wrapper" aria-label="Document writing area">
+                <div class="parchment-corner top-left" aria-hidden="true">✦</div>
+                <div class="parchment-corner top-right" aria-hidden="true">✦</div>
+
+                <div
+                    id="editor-surface"
+                    class="editor-surface"
+                    contenteditable="true"
+                    role="textbox"
+                    aria-multiline="true"
+                    aria-label="Document content"
+                    data-placeholder="Dear Princess Celestia, today I learned something magical... ✦"
+                ></div>
+
+                <div class="parchment-corner bottom-left" aria-hidden="true">✦</div>
+                <div class="parchment-corner bottom-right" aria-hidden="true">✦</div>
+            </section>
+
+            <!-- Cozy Companion Sidebar (Word Goal + Scratchpad + Ambient Soundscape) -->
+            <aside id="cozy-sidebar" class="cozy-sidebar" aria-label="Cozy companion panel">
+                <div class="side-card">
+                    <h2 class="side-heading">✦ Word Quest</h2>
+                    <div class="goal-row">
+                        <label for="word-goal-input">Target words:</label>
+                        <input type="number" id="word-goal-input" min="10" max="50000" step="50" value="300">
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goal-progressbar">
+                        <div class="progress-fill" id="goal-progress-fill"></div>
+                    </div>
+                    <p id="goal-caption" class="goal-caption">0 / 300 words (0%)</p>
+                </div>
+
+                <div class="side-card">
+                    <h2 class="side-heading">🌧️ Cozy Atmosphere</h2>
+                    <p class="side-sub">Synthesized gentle rain &amp; fireplace crackle</p>
+                    <div class="ambient-controls">
+                        <button type="button" id="ambient-rain-btn" class="ambient-btn" aria-pressed="false">
+                            <span>🌧️ Soft Rain</span>
+                        </button>
+                        <button type="button" id="ambient-chime-btn" class="ambient-btn" title="Play a soft harmony chime">
+                            <span>✨ Chime</span>
+                        </button>
+                    </div>
+                    <label class="volume-row" for="ambient-volume">
+                        <span>Volume</span>
+                        <input type="range" id="ambient-volume" min="0" max="1" step="0.05" value="0.3">
+                    </label>
+                </div>
+
+                <div class="side-card flex-grow-card">
+                    <h2 class="side-heading">🪶 Quill Scratchpad</h2>
+                    <textarea id="scratchpad-notes" placeholder="Jot down plot ideas, character names, or reminders here..."></textarea>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Cozy Status Footer -->
+        <footer class="status-bar">
+            <div class="status-left">
+                <span id="stat-words">0 words</span>
+                <span class="meta-dot">•</span>
+                <span id="stat-chars">0 chars</span>
+                <span class="meta-dot">•</span>
+                <span id="stat-read-time">~1 min read</span>
+            </div>
+            <div class="status-right">
+                <span class="shortcut-hint">Ctrl+B Bold · Ctrl+I Italic · Ctrl+S Save Scroll</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Magical Toast Notification -->
+    <div id="magic-toast" class="magic-toast" role="status" aria-live="polite"></div>
+
+    <script src="equine_quill_editor_editor.js"></script>
+</body>
+</html>
