@@ -1,0 +1,964 @@
+* {
+    padding: 0;
+    margin: 0;
+    color: rgb(193, 255, 255);
+}
+
+html,
+body {
+    padding: 0;
+    padding-bottom: 10vh;
+    margin: 0;
+    min-height: 100vh;
+}
+
+body {
+    padding-bottom: 80px;
+}
+
+#back-image {
+    top: 0;
+    left: 0;
+    z-index: -1;
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.content-boxes {
+    background-color: rgba(1, 36, 31, 0.712);
+    font-family: "Roboto Mono", monospace;
+    width: 80vw;
+    height: 25px;
+    max-width: 1800px;
+    border-radius: 20px;
+    padding: 10px;
+    margin-top: 1vh;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 2;
+    overflow-y: hidden;
+    transition: margin-top 0.5s ease, background-color 0.5s ease;
+}
+
+.content-boxes:hover,
+.content-boxes.is-expanded {
+    height: auto;
+}
+
+.content-boxes.is-expanded {
+    margin-top: 2vw;
+}
+
+h1 {
+    font-family: "Jersey 10", sans-serif;
+}
+
+b {
+    font-size: larger;
+    background-color: rgba(88, 230, 88, 0.521);
+}
+
+pre {
+    font-family: "Roboto Mono", monospace;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+#logo {
+    height: 100%;
+    filter: invert(0.5);
+    position: relative;
+    transition: filter 0.5s ease;
+}
+
+#nav-bar {
+    display: flex;
+    height: 10vw;
+    max-height: 55px;
+    background-color: rgba(255, 228, 196, 0.911);
+    align-items: center;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(10px, 5vw, 30px);
+    width: fit-content;
+    padding: 10px 10px 10px 0;
+    border-radius: 20%;
+    margin: 10px;
+    position: fixed;
+    bottom: 10px;
+    z-index: 3;
+    transition: padding 0.5s ease, filter 0.5s ease;
+}
+
+#nav-bar:hover {
+    padding: 15px;
+    filter: invert(1);
+}
+
+#nav-bar:hover #logo {
+    filter: invert(1);
+}
+
+#home-link {
+    color: rgba(128, 0, 128, 0.568);
+}
+
+/* Floating "Add entry" button: circle with symbol by default, expands leftward on hover */
+#add-entry-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 4;
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    width: 48px;
+    height: 48px;
+    max-width: 48px;
+    padding: 0;
+    border: 2px solid rgba(255, 192, 235, 0.7);
+    border-radius: 999px;
+    background: rgba(1, 36, 31, 0.85);
+    backdrop-filter: blur(6px);
+    color: rgb(255, 214, 240);
+    font-family: "Roboto Mono", monospace;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(255, 182, 230, 0.4);
+    transition:
+        max-width 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+        padding 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.35s ease,
+        color 0.3s ease;
+}
+
+#add-entry-btn .btn-symbol,
+#add-entry-btn .btn-star {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(255, 168, 226);
+    font-size: 16px;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#add-entry-btn .btn-label {
+    max-width: 0;
+    opacity: 0;
+    margin-left: 0;
+    overflow: hidden;
+    transition:
+        max-width 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.24s ease,
+        margin-left 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#add-entry-btn:hover,
+#add-entry-btn:focus-visible {
+    width: auto;
+    max-width: 190px;
+    padding-left: 16px;
+    transform: translateY(-4px);
+    background: rgba(34, 16, 48, 0.92);
+    border-color: rgb(255, 168, 226);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(255, 142, 214, 0.35);
+}
+
+#add-entry-btn:hover .btn-label,
+#add-entry-btn:focus-visible .btn-label {
+    max-width: 120px;
+    opacity: 1;
+    margin-left: 8px;
+}
+
+#add-entry-btn:hover .btn-star,
+#add-entry-btn:focus-visible .btn-star {
+    transform: rotate(90deg) scale(1.15);
+}
+
+#add-entry-btn:active {
+    transform: translateY(0) scale(0.96);
+    transition-duration: 0.12s;
+}
+
+/* Modal for adding an entry */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(6, 14, 20, 0.65);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 22px;
+    border-radius: 22px;
+    background: rgba(1, 36, 31, 0.94);
+    border: 2px solid rgba(255, 192, 235, 0.55);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    transform: translateY(14px) scale(0.96);
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-backdrop.is-open .modal-card {
+    transform: translateY(0) scale(1);
+}
+
+#modal-title {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 28px;
+    color: rgb(255, 200, 235);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+}
+
+.field-label {
+    display: block;
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    color: rgb(193, 255, 255);
+    margin-bottom: 5px;
+    margin-top: 10px;
+}
+
+#entry-form input,
+#entry-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(193, 255, 255, 0.35);
+    background: rgba(0, 20, 18, 0.75);
+    color: rgb(225, 255, 255);
+    font-family: "Roboto Mono", monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#entry-form textarea {
+    resize: vertical;
+}
+
+#entry-form input:focus,
+#entry-form textarea:focus {
+    border-color: rgb(255, 168, 226);
+    box-shadow: 0 0 0 3px rgba(255, 168, 226, 0.2);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.modal-btn {
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-family: "Roboto Mono", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+}
+
+.modal-btn:hover {
+    transform: translateY(-2px);
+}
+
+.modal-btn.secondary {
+    background: transparent;
+    border: 1.5px solid rgba(193, 255, 255, 0.4);
+    color: rgb(193, 255, 255);
+}
+
+.modal-btn.primary {
+    background: rgba(255, 168, 226, 0.25);
+    border: 1.5px solid rgb(255, 168, 226);
+    color: rgb(255, 220, 242);
+}
+
+.modal-btn.primary:hover {
+    background: rgba(255, 168, 226, 0.4);
+}
+
+#vign {
+    top: 0;
+    left: 0;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 164, 247, 0.322) 0%,
+        rgba(4, 167, 189, 0.055) 70%,
+        #5a00563b 100%
+    );
+}
+
+#expand-checkbox {
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    cursor: pointer;
+}
+
+#box-expand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(1, 36, 31, 0.712);
+    font-family: "Roboto Mono", monospace;
+    width: 80vw;
+    height: 30px;
+    max-width: 1800px;
+    border-radius: 20px;
+    padding: 10px;
+    margin-top: 1vh;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+}
+
+#label-checkbox-expand {
+    transition: color 0.5s ease;
+}
+
+#expand-checkbox:checked + #label-checkbox-expand {
+    color: rgb(255, 142, 142);
+    font-weight: bolder;
+}
+
+#background-music {
+    background-color: rgba(252, 107, 228, 0.438);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 10px;
+    top: auto;
+    height: fit-content;
+    justify-content: space-between;
+    z-index: 3;
+    border-radius: 20px;
+}
+
+.button-music {
+    font-weight: bolder;
+    color: rgba(216, 36, 171, 0.644);
+    background-color: transparent;
+    font-family: "Jersey 10", sans-serif;
+    font-size: clamp(15px, 4vh, 45px);
+    width: 2vw;
+    border: none;
+    position: relative;
+    z-index: 3;
+    border-radius: 20px;
+    transition: background-color 0.5s ease;
+}
+
+.button-music:hover {
+    background-color: rgb(126, 1, 199);
+}
+
+
+/* Upper-right delete button inside each .content-boxes card */
+.box-delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 3;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 142, 166, 0.55);
+    background: rgba(15, 25, 32, 0.75);
+    color: rgb(255, 175, 192);
+    font-family: "Roboto Mono", monospace;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.75;
+    transition:
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.content-boxes:hover .box-delete-btn,
+.content-boxes.is-expanded .box-delete-btn {
+    opacity: 1;
+}
+
+.box-delete-btn:hover {
+    transform: scale(1.12);
+    background: rgba(190, 35, 72, 0.85);
+    border-color: rgb(255, 195, 208);
+    color: #ffffff;
+}
+
+.box-delete-btn:active {
+    transform: scale(0.94);
+    transition-duration: 0.1s;
+}
+
+/* Delete entry picker & password prompt inside modal */
+#delete-modal-title {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 28px;
+    color: rgb(255, 175, 192);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.delete-picker-date {
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    color: rgba(193, 255, 255, 0.8);
+    margin-bottom: 10px;
+}
+
+.delete-picker-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+    padding-right: 2px;
+}
+
+.delete-entry-option {
+    text-align: left;
+    padding: 8px 11px;
+    border-radius: 12px;
+    border: 1px solid rgba(193, 255, 255, 0.25);
+    background: rgba(0, 20, 18, 0.7);
+    color: rgb(193, 255, 255);
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.delete-entry-option:hover {
+    border-color: rgba(255, 168, 226, 0.65);
+    background: rgba(24, 46, 44, 0.85);
+}
+
+.delete-entry-option.is-selected {
+    border-color: rgb(255, 142, 166);
+    background: rgba(145, 32, 60, 0.45);
+    color: #ffffff;
+}
+
+.delete-picker-empty {
+    font-size: 12px;
+    color: rgba(193, 255, 255, 0.7);
+    padding: 8px 0;
+}
+
+.delete-password-error {
+    min-height: 18px;
+    margin-top: 6px;
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    color: rgb(255, 130, 152);
+}
+
+.modal-btn.danger {
+    background: rgba(190, 35, 72, 0.35);
+    border: 1.5px solid rgb(255, 130, 152);
+    color: rgb(255, 210, 220);
+}
+
+.modal-btn.danger:hover:not(:disabled) {
+    background: rgba(210, 40, 80, 0.6);
+}
+
+.modal-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* Password field styled to match the dark teal + pastel rose/cyan site aesthetic */
+#delete-password-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(193, 255, 255, 0.35);
+    background: rgba(0, 20, 18, 0.82);
+    color: rgb(225, 255, 255);
+    font-family: "Roboto Mono", monospace;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+#delete-password-input::placeholder {
+    color: rgba(193, 255, 255, 0.45);
+    letter-spacing: 0.3px;
+}
+
+#delete-password-input:focus {
+    border-color: rgb(255, 142, 166);
+    background: rgba(1, 36, 31, 0.92);
+    box-shadow: 0 0 0 3px rgba(255, 142, 166, 0.22);
+}
+
+
+/* Permanent .html file download button: circle with symbol by default, expands leftward on hover */
+#export-html-btn {
+    position: fixed;
+    right: 78px;
+    bottom: 20px;
+    z-index: 4;
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    width: 48px;
+    height: 48px;
+    max-width: 48px;
+    padding: 0;
+    border: 2px solid rgba(193, 255, 255, 0.45);
+    border-radius: 999px;
+    background: rgba(1, 36, 31, 0.85);
+    backdrop-filter: blur(6px);
+    color: rgb(193, 255, 255);
+    font-family: "Roboto Mono", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition:
+        max-width 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+        padding 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.35s ease,
+        color 0.3s ease;
+}
+
+#export-html-btn .btn-symbol {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(193, 255, 255);
+    font-size: 16px;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#export-html-btn .btn-label {
+    max-width: 0;
+    opacity: 0;
+    margin-left: 0;
+    overflow: hidden;
+    transition:
+        max-width 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.24s ease,
+        margin-left 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#export-html-btn:hover,
+#export-html-btn:focus-visible {
+    width: auto;
+    max-width: 190px;
+    padding-left: 16px;
+    transform: translateY(-4px);
+    background: rgba(14, 58, 52, 0.94);
+    border-color: rgb(193, 255, 255);
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(130, 245, 245, 0.25);
+}
+
+#export-html-btn:hover .btn-label,
+#export-html-btn:focus-visible .btn-label {
+    max-width: 120px;
+    opacity: 1;
+    margin-left: 8px;
+}
+
+#export-html-btn:hover .btn-symbol,
+#export-html-btn:focus-visible .btn-symbol {
+    transform: translateY(2px) scale(1.1);
+}
+
+#export-html-btn:active {
+    transform: translateY(0) scale(0.96);
+    transition-duration: 0.12s;
+}
+
+/* Image insertion toolbar & before-posting position adjuster inside Add Entry modal */
+.thought-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.toolbar-img-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 192, 235, 0.65);
+    background: rgba(255, 168, 226, 0.16);
+    color: rgb(255, 218, 242);
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.toolbar-img-btn:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 168, 226, 0.3);
+    border-color: rgb(255, 168, 226);
+}
+
+.thought-toolbar-hint {
+    font-family: "Roboto Mono", monospace;
+    font-size: 11px;
+    color: rgba(193, 255, 255, 0.65);
+}
+
+.image-position-bar {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(193, 255, 255, 0.28);
+    background: rgba(0, 20, 18, 0.72);
+}
+
+.image-pos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.image-pos-title {
+    font-family: "Roboto Mono", monospace;
+    font-size: 11px;
+    color: rgb(255, 200, 235);
+    font-weight: 600;
+}
+
+.image-pos-select {
+    flex: 1;
+    max-width: 240px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(193, 255, 255, 0.35);
+    background: rgba(1, 36, 31, 0.95);
+    color: rgb(225, 255, 255);
+    font-family: "Roboto Mono", monospace;
+    font-size: 11px;
+    outline: none;
+}
+
+.image-pos-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pos-adjust-btn {
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(193, 255, 255, 0.35);
+    background: rgba(14, 58, 52, 0.8);
+    color: rgb(193, 255, 255);
+    font-family: "Roboto Mono", monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pos-adjust-btn:hover {
+    transform: translateY(-1px);
+    background: rgba(28, 92, 82, 0.9);
+    border-color: rgb(255, 168, 226);
+}
+
+.pos-adjust-btn.danger-subtle {
+    border-color: rgba(255, 130, 152, 0.5);
+    color: rgb(255, 180, 195);
+}
+
+.pos-adjust-btn.danger-subtle:hover {
+    background: rgba(160, 30, 60, 0.65);
+    border-color: rgb(255, 130, 152);
+}
+
+.image-attachment-preview {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(193, 255, 255, 0.18);
+}
+
+.img-thumb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px 4px 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(193, 255, 255, 0.25);
+    background: rgba(1, 36, 31, 0.85);
+    font-family: "Roboto Mono", monospace;
+    font-size: 10px;
+    color: rgb(193, 255, 255);
+    white-space: nowrap;
+}
+
+.img-thumb-chip.is-active {
+    border-color: rgb(255, 168, 226);
+    box-shadow: 0 0 0 2px rgba(255, 168, 226, 0.22);
+}
+
+.img-thumb-chip img {
+    width: 28px;
+    height: 28px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Inline images rendered inside .content-boxes entries */
+.entry-inline-img {
+    display: block;
+    max-width: min(100%, 460px);
+    max-height: 320px;
+    width: auto;
+    height: auto;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: 1.5px solid rgba(193, 255, 255, 0.35);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+
+/* Clickable inline image affordance + smooth magical full-size lightbox */
+.entry-inline-img {
+    cursor: zoom-in;
+    transition:
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.35s ease,
+        border-color 0.3s ease;
+}
+
+.entry-inline-img:hover {
+    transform: translateY(-2px) scale(1.015);
+    border-color: rgba(255, 192, 235, 0.85);
+    box-shadow: 0 10px 26px rgba(255, 168, 226, 0.25), 0 0 18px rgba(130, 245, 245, 0.18);
+}
+
+.lightbox-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, rgba(28, 12, 46, 0.78) 0%, rgba(3, 16, 20, 0.92) 100%);
+    backdrop-filter: blur(0px) saturate(100%);
+    opacity: 0;
+    visibility: hidden;
+    cursor: zoom-out;
+    transition:
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.42s ease;
+}
+
+.lightbox-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    backdrop-filter: blur(12px) saturate(135%);
+}
+
+.lightbox-aura {
+    position: fixed;
+    width: min(76vw, 720px);
+    height: min(76vh, 720px);
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+        circle,
+        rgba(255, 168, 226, 0.26) 0%,
+        rgba(130, 245, 245, 0.16) 45%,
+        rgba(126, 1, 199, 0) 72%
+    );
+    filter: blur(24px);
+    transform: scale(0.55) rotate(0deg);
+    opacity: 0;
+    transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease;
+}
+
+.lightbox-backdrop.is-open .lightbox-aura {
+    opacity: 1;
+    transform: scale(1.12) rotate(25deg);
+    animation: auraDrift 7s ease-in-out infinite alternate;
+}
+
+@keyframes auraDrift {
+    0% {
+        transform: scale(1.06) rotate(-8deg);
+    }
+    100% {
+        transform: scale(1.18) rotate(14deg);
+    }
+}
+
+.lightbox-stage {
+    position: relative;
+    z-index: 2;
+    max-width: 92vw;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: default;
+    transform: translateY(24px) scale(0.72) rotate(-1.5deg);
+    opacity: 0;
+    filter: drop-shadow(0 0 0 rgba(255, 168, 226, 0));
+    transition:
+        transform 0.55s cubic-bezier(0.22, 1.25, 0.36, 1),
+        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.55s ease;
+}
+
+.lightbox-backdrop.is-open .lightbox-stage {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+    filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 24px rgba(255, 168, 226, 0.28));
+}
+
+.lightbox-img {
+    max-width: 90vw;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 192, 235, 0.72);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 28px rgba(193, 255, 255, 0.22);
+    background: rgba(1, 24, 22, 0.65);
+}
+
+.lightbox-caption {
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    color: rgb(225, 255, 255);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(1, 36, 31, 0.85);
+    border: 1px solid rgba(255, 192, 235, 0.45);
+    letter-spacing: 0.3px;
+}
+
+.lightbox-close-btn {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 192, 235, 0.8);
+    background: rgba(15, 25, 38, 0.92);
+    color: rgb(255, 214, 240);
+    font-family: "Roboto Mono", monospace;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    transition:
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.lightbox-close-btn:hover {
+    transform: rotate(90deg) scale(1.12);
+    background: rgba(190, 35, 92, 0.9);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lightbox-backdrop,
+    .lightbox-aura,
+    .lightbox-stage,
+    .entry-inline-img,
+    .lightbox-close-btn {
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+    }
+}

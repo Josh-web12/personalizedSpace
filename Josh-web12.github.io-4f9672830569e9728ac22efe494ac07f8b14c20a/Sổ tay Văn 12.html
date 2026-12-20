@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay Văn 12</title>
+<meta name="claude:search" content="Vietnamese literature study notebook for grade 12 in a cute soft pink magical style. It has opening and closing paragraph templates for social argument essays and two-work comparison essays, plus a filterable set of famous examples such as Malala and Ngô Bảo Châu, and a pre-submission checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff4f8;--bg2:#ffe3ee;--surface:#ffffff;--ink:#4a2a3b;--muted:#855e73;
+  --pink:#ff8fb4;--pink-d:#d8447f;--pink-l:#ffd3e3;--lav:#eadcff;--gold:#ffc65c;
+  --line:#ffc2d9;--shadow:0 12px 32px rgba(216,68,127,.16);
+  --ease:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#2b1622;--bg2:#3a1d2e;--surface:#3b2030;--ink:#ffeaf2;--muted:#e5b8cb;
+  --pink:#ff9fc0;--pink-d:#ffa3c4;--pink-l:#5b2c43;--lav:#4a3566;--line:#6d3a53;--shadow:0 12px 32px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{
+  --bg:#2b1622;--bg2:#3a1d2e;--surface:#3b2030;--ink:#ffeaf2;--muted:#e5b8cb;
+  --pink:#ff9fc0;--pink-d:#ffa3c4;--pink-l:#5b2c43;--lav:#4a3566;--line:#6d3a53;--shadow:0 12px 32px rgba(0,0,0,.35)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:1.2rem;line-height:1.75;font-weight:500;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Fredoka","Nunito",system-ui,sans-serif;font-weight:600;line-height:1.25;margin:0}
+p{margin:0 0 1rem}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+/* floating sparkles (transform + opacity only) */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky i{position:absolute;color:var(--pink);opacity:.0;animation:twinkle var(--d,6s) ease-in-out var(--t,0s) infinite;left:var(--x);top:var(--y);font-style:normal;font-size:var(--s,22px)}
+@keyframes twinkle{0%,100%{opacity:0;transform:translateY(8px) scale(.6) rotate(0)}50%{opacity:.75;transform:translateY(-10px) scale(1) rotate(25deg)}}
+main,header,nav,footer{position:relative;z-index:1}
+
+/* hero */
+.hero{text-align:center;padding:64px 0 36px}
+.orb{width:128px;height:128px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;font-size:58px;
+  background:radial-gradient(circle at 35% 30%,#fff 0,var(--pink-l) 45%,var(--pink) 100%);box-shadow:0 0 0 10px rgba(255,143,180,.18),0 0 50px rgba(255,143,180,.55);
+  animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero h1{font-size:clamp(2.4rem,7vw,3.8rem);color:var(--pink-d)}
+.hero p{font-size:1.3rem;color:var(--muted);max-width:30ch;margin:12px auto 0}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding:10px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nav a{padding:8px 18px;border-radius:99px;background:var(--surface);color:var(--pink-d);text-decoration:none;font-weight:800;font-size:1.05rem;
+  border:2px solid var(--line);transition:transform .35s var(--ease),background .25s,color .25s}
+.nav a:hover{transform:translateY(-2px);background:var(--pink);color:#fff;border-color:var(--pink)}
+
+section{padding:56px 0 8px}
+section>.wrap>h2{font-size:clamp(1.9rem,5vw,2.5rem);color:var(--pink-d);margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:22px}
+
+/* tabs */
+.tabs{display:inline-flex;gap:6px;padding:6px;background:var(--pink-l);border-radius:99px;margin-bottom:22px;position:relative;max-width:100%;flex-wrap:wrap}
+.tab{border:0;background:transparent;color:var(--pink-d);font:800 1.05rem "Nunito",sans-serif;padding:10px 20px;border-radius:99px;cursor:pointer;
+  position:relative;z-index:1;transition:color .3s var(--ease),transform .3s var(--ease)}
+.tab[aria-selected="true"]{background:var(--pink-d);color:#fff;box-shadow:0 6px 16px rgba(216,68,127,.35)}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#3b1226}
+.tab:active{transform:scale(.96)}
+.panel[hidden]{display:none}
+.panel.show{animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+/* cards */
+.card{background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow);position:relative}
+.card h3{font-size:1.4rem;color:var(--pink-d);margin-bottom:10px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.formula span{background:var(--lav);border-radius:99px;padding:6px 16px;font-weight:800;font-size:1.02rem}
+.formula span+span::before{content:"✦ ";color:var(--pink-d)}
+.slot{background:var(--pink-l);color:var(--pink-d);border-radius:10px;padding:1px 8px;font-weight:800}
+.copy{position:absolute;top:18px;right:18px;border:2px solid var(--line);background:var(--bg);color:var(--pink-d);font:800 .95rem "Nunito",sans-serif;
+  padding:6px 14px;border-radius:99px;cursor:pointer;transition:transform .3s var(--ease),background .25s,color .25s}
+.copy:hover{background:var(--pink);color:#fff;transform:translateY(-1px)}
+.card.has-copy h3{padding-right:96px}
+.tag{display:inline-block;background:var(--gold);color:#5a3a00;border-radius:99px;padding:2px 14px;font-weight:800;font-size:.95rem;margin-bottom:10px}
+.note{background:var(--lav);border-radius:20px;padding:14px 18px;font-size:1.05rem}
+ul.pick{list-style:none;padding:0;margin:0}
+ul.pick li{padding:10px 16px;margin-bottom:8px;background:var(--bg);border-radius:16px;border:2px dashed var(--line);cursor:pointer;
+  transition:transform .35s var(--ease),background .25s}
+ul.pick li:hover{transform:translateX(6px);background:var(--pink-l)}
+
+/* filter chips + evidence */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--pink-d);font:800 1.02rem "Nunito",sans-serif;padding:8px 18px;border-radius:99px;cursor:pointer;
+  transition:transform .3s var(--ease),background .25s,color .25s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--pink-d);border-color:var(--pink-d);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#3b1226}
+.sub{font-size:1.5rem;color:var(--pink-d);margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.ev{background:var(--surface);border:2px solid var(--line);border-radius:26px;padding:20px 22px;box-shadow:var(--shadow);
+  transition:transform .45s var(--ease),opacity .35s ease,box-shadow .35s}
+.ev:hover{transform:translateY(-5px) rotate(-.4deg)}
+.ev.out{opacity:0;transform:scale(.92);pointer-events:none}
+.ev.gone{display:none}
+.ev h3{font-size:1.35rem;margin-bottom:6px}
+.ev .em{font-size:1.8rem;display:block;margin-bottom:2px}
+.ev p{font-size:1.08rem;margin-bottom:10px}
+.ev small{display:block;font-size:1rem;color:var(--muted);font-weight:700}
+.ev small b{color:var(--pink-d)}
+
+/* checklist */
+.check label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;cursor:pointer;border-bottom:2px dotted var(--line)}
+.check label:last-child{border:0}
+.check input{position:absolute;opacity:0}
+.box{flex:none;width:30px;height:30px;border-radius:10px;border:3px solid var(--pink);display:grid;place-items:center;color:transparent;font-weight:800;
+  transition:background .3s var(--ease),transform .4s var(--ease),color .2s}
+.check input:checked+.box{background:var(--pink-d);border-color:var(--pink-d);color:#fff;transform:scale(1.12) rotate(-6deg)}
+.check input:focus-visible+.box,.tab:focus-visible,.chip:focus-visible,.copy:focus-visible,.nav a:focus-visible{outline:3px solid var(--pink-d);outline-offset:3px}
+.check input:checked~span.t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--pink)}
+.progress{height:14px;background:var(--pink-l);border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.progress div{height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--pink),var(--pink-d));border-radius:99px;transition:transform .6s var(--ease)}
+.pt{font-weight:800;color:var(--pink-d);margin-bottom:12px}
+
+footer{text-align:center;color:var(--muted);padding:56px 20px 70px;font-size:1.05rem}
+.burst{position:fixed;pointer-events:none;z-index:50;font-size:20px;animation:burst .9s var(--ease) forwards}
+@keyframes burst{from{opacity:1;transform:translate(0,0) scale(.5)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(120deg)}}
+@media (max-width:520px){body{font-size:1.15rem}.card{padding:20px 18px}.copy{position:static;margin-bottom:10px}.card.has-copy h3{padding-right:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.sky i{opacity:.4}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true" id="sky"></div>
+
+<header class="hero"><div class="wrap">
+  <div class="orb" aria-hidden="true">🌸</div>
+  <h1>Sổ tay Văn 12</h1>
+  <p>Mở bài, kết bài và dẫn chứng dùng được cho mọi đề</p>
+</div></header>
+
+<nav class="nav" aria-label="Mục lục"><div class="wrap">
+  <a href="#mo">Mở bài</a><a href="#ket">Kết bài</a><a href="#dc">Dẫn chứng</a><a href="#ck">Kiểm tra</a>
+</div></nav>
+
+<main>
+<!-- MỞ BÀI -->
+<section id="mo"><div class="wrap">
+  <h2>Mở bài</h2>
+  <p class="lead">Chọn loại bài, rồi thay phần màu hồng bằng nội dung đề bài.</p>
+  <div class="tabs" role="tablist" data-group="mo">
+    <button class="tab" role="tab" aria-selected="true" data-t="mo1">Nghị luận xã hội</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="mo2">So sánh 2 tác phẩm</button>
+  </div>
+
+  <div class="panel" id="mo1" role="tabpanel">
+    <div class="formula"><span>Dẫn dắt chung</span><span>Nêu vấn đề</span><span>Góc nhìn tuổi trẻ</span></div>
+    <div class="card has-copy"><button class="copy">Sao chép</button><h3>Mẫu chung</h3>
+      <p>Mỗi thế hệ đều đối diện với những câu hỏi lớn của thời đại, và vấn đề <mark class="slot">[nêu vấn đề của đề bài]</mark> là một trong số đó. Với tuổi trẻ, những người sẽ viết tiếp trang sử của đất nước, vấn đề này càng đặt ra yêu cầu phải suy nghĩ nghiêm túc và hành động cụ thể. Bởi vậy, nhìn từ góc độ của người trẻ, ta cần hiểu đúng và có thái độ phù hợp trước <mark class="slot">[vấn đề]</mark>.</p></div>
+    <div class="card has-copy"><button class="copy">Sao chép</button><h3>Mẫu dự phòng</h3>
+      <p>Tuổi trẻ luôn là lực lượng đi đầu trong mọi biến chuyển của xã hội. Trước thế giới đổi thay từng ngày, mỗi người trẻ không thể đứng ngoài những vấn đề của thời đại, trong đó có <mark class="slot">[vấn đề]</mark>. Đây không chỉ là câu chuyện chung của xã hội mà còn là câu hỏi cần mỗi bạn trẻ tự trả lời cho chính mình.</p></div>
+  </div>
+
+  <div class="panel" id="mo2" role="tabpanel" hidden>
+    <div class="formula"><span>Dẫn dắt</span><span>Tác phẩm 1</span><span>Tác phẩm 2</span><span>Điểm so sánh</span></div>
+    <div class="card has-copy"><button class="copy">Sao chép</button><h3>Mẫu chung</h3>
+      <p>Văn học là tấm gương phản chiếu đời sống và tâm hồn con người qua từng thời kỳ. Nói đến <mark class="slot">[chủ đề / nhân vật / vấn đề]</mark>, ta không thể không nhắc đến <b>“<mark class="slot">[Tác phẩm 1]</mark>”</b> của <mark class="slot">[tác giả 1]</mark> và <b>“<mark class="slot">[Tác phẩm 2]</mark>”</b> của <mark class="slot">[tác giả 2]</mark>. Hai tác phẩm ra đời trong những hoàn cảnh khác nhau nhưng cùng chạm đến <mark class="slot">[điểm chung]</mark>, đồng thời mang những nét riêng về <mark class="slot">[điểm khác biệt]</mark>. Đặt hai tác phẩm cạnh nhau giúp ta hiểu sâu hơn giá trị của từng tác phẩm.</p></div>
+    <div class="card has-copy"><button class="copy">Sao chép</button><h3>Ví dụ: Vợ nhặt và Vợ chồng A Phủ</h3>
+      <p>Văn học là tấm gương phản chiếu đời sống. Viết về số phận người nông dân nghèo trước Cách mạng, Kim Lân với <b>“Vợ nhặt”</b> và Tô Hoài với <b>“Vợ chồng A Phủ”</b> cùng thể hiện niềm tin vào sức sống mãnh liệt của con người trong bóng tối. Tuy nhiên, mỗi nhà văn có cách xây dựng tình huống và hướng đi riêng cho nhân vật.</p></div>
+  </div>
+</div></section>
+
+<!-- KẾT BÀI -->
+<section id="ket"><div class="wrap">
+  <h2>Kết bài</h2>
+  <p class="lead">Mỗi kết bài có 5 bước. Viết 4 đến 6 câu, không thêm ý mới.</p>
+  <div class="tabs" role="tablist" data-group="ket">
+    <button class="tab" role="tab" aria-selected="true" data-t="k1">Nghị luận xã hội</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="k2">So sánh 2 tác phẩm</button>
+  </div>
+
+  <div class="panel" id="k1" role="tabpanel">
+    <div class="formula"><span>Khẳng định vấn đề</span><span>Bài học nhận thức</span><span>Bài học hành động</span><span>Liên hệ bản thân</span><span>Câu chốt</span></div>
+    <div class="card has-copy"><button class="copy">Sao chép</button><h3>Mẫu chung</h3>
+      <p>Có thể nói, <mark class="slot">[vấn đề]</mark> là điều mỗi người cần nhìn nhận đúng đắn trong cuộc sống hôm nay. Từ đó, ta hiểu rằng <mark class="slot">[bài học nhận thức]</mark>. Mỗi người, nhất là tuổi trẻ, cần <mark class="slot">[hành động cụ thể]</mark>, đồng thời tránh <mark class="slot">[biểu hiện tiêu cực]</mark>. Là một học sinh đang đứng trước ngưỡng cửa trưởng thành, tôi nhận thấy mình cần <mark class="slot">[việc làm cụ thể]</mark> ngay từ hôm nay. Bởi lẽ, tương lai không tự đến mà được tạo nên từ những lựa chọn và hành động của chính chúng ta.</p></div>
+    <div class="card has-copy"><button class="copy">Sao chép</button><h3>Mẫu rút gọn</h3>
+      <p>Tóm lại, <mark class="slot">[vấn đề]</mark> có ý nghĩa quan trọng với mỗi con người và toàn xã hội. Tuổi trẻ cần nhận thức đúng và hành động cụ thể. Với bản thân, tôi sẽ cố gắng <mark class="slot">[việc làm]</mark> để sống có ích hơn mỗi ngày.</p></div>
+    <div class="card"><h3>Câu chốt (bấm để sao chép)</h3>
+      <ul class="pick">
+        <li>Hãy sống sao cho mai này nhìn lại, ta không phải tiếc nuối vì đã đứng yên.</li>
+        <li>Mỗi lựa chọn hôm nay là một viên gạch xây nên con người ta ngày mai.</li>
+        <li>Thế giới sẽ đẹp hơn khi mỗi người trẻ dám nghĩ, dám làm và dám chịu trách nhiệm.</li></ul></div>
+  </div>
+
+  <div class="panel" id="k2" role="tabpanel" hidden>
+    <div class="formula"><span>Điểm giống</span><span>Điểm khác</span><span>Giá trị mỗi tác phẩm</span><span>Ý nghĩa so sánh</span><span>Liên hệ người đọc</span></div>
+    <div class="card has-copy"><button class="copy">Sao chép</button><h3>Mẫu chung</h3>
+      <p>Như vậy, <b>“<mark class="slot">[Tác phẩm 1]</mark>”</b> của <mark class="slot">[tác giả 1]</mark> và <b>“<mark class="slot">[Tác phẩm 2]</mark>”</b> của <mark class="slot">[tác giả 2]</mark> đều <mark class="slot">[điểm giống]</mark>. Tuy nhiên, mỗi tác phẩm có nét riêng: <mark class="slot">[tác phẩm 1: nét riêng]</mark>, còn <mark class="slot">[tác phẩm 2: nét riêng]</mark>. Sự khác biệt ấy xuất phát từ hoàn cảnh sáng tác, quan niệm nghệ thuật và phong cách riêng của mỗi nhà văn. Việc so sánh giúp ta thấy văn học là một dòng chảy đa dạng mà thống nhất, cùng hướng về con người. Từ đó, người đọc, nhất là thế hệ trẻ, biết trân trọng giá trị nhân văn và biết <mark class="slot">[bài học liên hệ]</mark>.</p></div>
+    <div class="card has-copy"><button class="copy">Sao chép</button><h3>Ví dụ: Vợ nhặt và Vợ chồng A Phủ</h3>
+      <p>Như vậy, “Vợ nhặt” và “Vợ chồng A Phủ” đều thể hiện niềm tin vào sức sống và khát vọng hạnh phúc của người nông dân nghèo trong bóng tối của cái đói và áp bức. Nếu Kim Lân đặt nhân vật vào một tình huống truyện độc đáo để khẳng định hy vọng ngay bên bờ vực cái chết, thì Tô Hoài đi từ số phận bi kịch đến con đường tự giải phóng gắn với cách mạng. Hai tác phẩm bổ sung cho nhau, giúp ta hiểu sâu hơn giá trị nhân đạo của văn học hiện thực. Đọc hai tác phẩm, thế hệ trẻ hôm nay càng biết trân trọng cuộc sống bình yên và sống có niềm tin, có trách nhiệm hơn.</p></div>
+    <div class="card"><h3>Câu chốt (bấm để sao chép)</h3>
+      <ul class="pick">
+        <li>Mỗi tác phẩm là một con đường riêng, nhưng cùng dẫn người đọc đến một đích chung: tình yêu thương con người.</li>
+        <li>Hai tiếng nói, hai phong cách, nhưng cùng một trái tim hướng về nhân dân.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- DẪN CHỨNG -->
+<section id="dc"><div class="wrap">
+  <h2>Dẫn chứng</h2>
+  <p class="lead">Bấm một chủ đề để lọc. Mỗi dẫn chứng viết 2 đến 3 câu: nêu sự kiện, nêu kết quả, rút bài học.</p>
+  <div class="chips" id="chips"></div>
+  <h3 class="sub">🌍 Nước ngoài</h3><div class="grid" id="g1"></div>
+  <h3 class="sub">🇻🇳 Việt Nam</h3><div class="grid" id="g2"></div>
+</div></section>
+
+<!-- CHECKLIST -->
+<section id="ck"><div class="wrap">
+  <h2>Kiểm tra trước khi nộp</h2>
+  <p class="lead">Tích từng mục. Thanh hồng sẽ đầy dần.</p>
+  <div class="card check">
+    <div class="progress"><div id="bar"></div></div><div class="pt" id="pt">0 / 8 mục</div>
+    <label><input type="checkbox"><span class="box">✓</span><span class="t">Mở bài có dẫn dắt, nêu vấn đề, nêu góc nhìn hoặc tác phẩm</span></label>
+    <label><input type="checkbox"><span class="box">✓</span><span class="t">Kết bài khẳng định lại vấn đề hoặc điểm giống và khác</span></label>
+    <label><input type="checkbox"><span class="box">✓</span><span class="t">Có bài học nhận thức</span></label>
+    <label><input type="checkbox"><span class="box">✓</span><span class="t">Có bài học hành động hoặc giá trị mỗi tác phẩm</span></label>
+    <label><input type="checkbox"><span class="box">✓</span><span class="t">Có liên hệ bản thân hoặc liên hệ người đọc</span></label>
+    <label><input type="checkbox"><span class="box">✓</span><span class="t">Có câu chốt nâng tầm</span></label>
+    <label><input type="checkbox"><span class="box">✓</span><span class="t">Kết bài dài 4 đến 6 câu</span></label>
+    <label><input type="checkbox"><span class="box">✓</span><span class="t">Không thêm dẫn chứng hay ý mới, không lặp nguyên văn mở bài</span></label>
+  </div>
+  <div class="note">Mẹo: nếu không chắc một câu trích dẫn là của ai, đừng ghi tên tác giả. Dùng mẫu dự phòng không trích dẫn.</div>
+</div></section>
+</main>
+
+<footer>Chúc bạn viết thật tự tin ✨</footer>
+
+<script>
+(function(){
+  // sparkles
+  var sky=document.getElementById('sky'),sy=['✦','✧','✨','♡'];
+  for(var i=0;i<18;i++){var e=document.createElement('i');e.textContent=sy[i%4];
+    e.style.cssText='--x:'+(Math.random()*96).toFixed(1)+'%;--y:'+(Math.random()*92).toFixed(1)+'%;--s:'+(14+Math.random()*20).toFixed(0)+'px;--d:'+(5+Math.random()*5).toFixed(1)+'s;--t:'+(-Math.random()*8).toFixed(1)+'s';
+    sky.appendChild(e);}
+
+  function burst(x,y){
+    for(var i=0;i<7;i++){var b=document.createElement('span');b.className='burst';b.textContent=['✦','✨','♡'][i%3];b.style.color='#ff8fb4';
+      var a=Math.PI*2*i/7,r=40+Math.random()*30;
+      b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--dx',Math.cos(a)*r+'px');b.style.setProperty('--dy',Math.sin(a)*r+'px');
+      document.body.appendChild(b);setTimeout(function(el){el.remove()}.bind(null,b),950);}
+  }
+
+  // tabs
+  document.querySelectorAll('.tabs').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var t=e.target.closest('.tab');if(!t)return;
+      g.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b===t)});
+      var sec=g.parentNode;
+      sec.querySelectorAll('.panel').forEach(function(p){p.hidden=true;p.classList.remove('show')});
+      var p=document.getElementById(t.dataset.t);p.hidden=false;void p.offsetWidth;p.classList.add('show');
+    });
+  });
+
+  // copy
+  function copyText(txt,ev){
+    var done=function(){burst(ev.clientX,ev.clientY)};
+    try{navigator.clipboard.writeText(txt).then(done,done)}catch(_){done()}
+  }
+  document.addEventListener('click',function(e){
+    var c=e.target.closest('.copy');
+    if(c){var p=c.parentNode.querySelector('p');copyText(p.textContent.trim(),e);c.textContent='Đã chép ✓';
+      setTimeout(function(){c.textContent='Sao chép'},1600);return}
+    var li=e.target.closest('ul.pick li');if(li)copyText(li.textContent.trim(),e);
+  });
+
+  // evidence
+  var topics=['Tất cả','Nghị lực','Khát vọng','Trách nhiệm','Thất bại','Yêu nước','Tri thức'];
+  var W=[
+   ['👧','Malala Yousafzai','Bị Taliban bắn năm 15 tuổi vì đòi quyền học cho nữ sinh. Năm 2014 em nhận giải Nobel Hòa bình lúc 17 tuổi.','Khát vọng, Nghị lực, Tri thức','Dũng cảm, giáo dục, bình đẳng giới'],
+   ['💪','Nick Vujicic','Sinh ra không tay chân, anh trở thành diễn giả truyền cảm hứng trên toàn thế giới.','Nghị lực','Vượt khó, chấp nhận bản thân'],
+   ['🌱','Greta Thunberg','Từ 15 tuổi đi biểu tình vì khí hậu, hành động của em lan thành phong trào toàn cầu.','Trách nhiệm','Môi trường, tiếng nói người trẻ'],
+   ['🍎','Steve Jobs','Bỏ đại học, từng bị đuổi khỏi chính công ty mình lập ra, sau đó quay lại và đưa Apple đến thành công.','Khát vọng, Thất bại','Dám đam mê, sáng tạo'],
+   ['💡','Thomas Edison','Thử hàng nghìn lần mới chế tạo được bóng đèn dùng được.','Thất bại','Kiên trì, không sợ thất bại'],
+   ['📖','Helen Keller','Mù và điếc từ nhỏ, bà vẫn trở thành nhà văn và nhà hoạt động xã hội.','Nghị lực, Tri thức','Nghị lực, vai trò của giáo dục'],
+   ['💻','Mark Zuckerberg','Lập Facebook từ ký túc xá khi mới 19 tuổi.','Khát vọng','Dám nghĩ dám làm, khởi nghiệp']];
+  var V=[
+   ['🏊','Nguyễn Thị Ánh Viên','Kình ngư giành nhiều huy chương vàng SEA Games nhờ tập luyện bền bỉ.','Nghị lực, Yêu nước','Rèn luyện, vinh quang cho đất nước'],
+   ['🧮','Ngô Bảo Châu','Giáo sư toán học, nhận giải thưởng Fields năm 2010.','Tri thức, Khát vọng','Đam mê tri thức, cống hiến'],
+   ['📔','Đặng Thùy Trâm','Bác sĩ trẻ hy sinh ở chiến trường, để lại “Nhật ký Đặng Thùy Trâm”.','Yêu nước, Trách nhiệm','Lý tưởng sống, tuổi trẻ cống hiến'],
+   ['⚽','U23 Việt Nam 2018','Vào chung kết châu Á trong tuyết lạnh, được cả nước đón nhận.','Nghị lực, Yêu nước','Đồng đội, niềm tự hào dân tộc'],
+   ['🕊️','Võ Thị Sáu','Hy sinh khi còn rất trẻ vì độc lập dân tộc.','Yêu nước','Lòng yêu nước, lý tưởng'],
+   ['🌟','Nguyễn Văn Trỗi','Hy sinh vì độc lập dân tộc khi tuổi còn trẻ.','Yêu nước','Lòng yêu nước, lý tưởng']];
+  function card(d){return '<article class="ev" data-tags="'+d[3]+'"><span class="em">'+d[0]+'</span><h3>'+d[1]+'</h3><p>'+d[2]+'</p><small><b>Chủ đề:</b> '+d[3]+'</small><small><b>Dùng cho đề:</b> '+d[4]+'</small></article>'}
+  document.getElementById('g1').innerHTML=W.map(card).join('');
+  document.getElementById('g2').innerHTML=V.map(card).join('');
+  var chips=document.getElementById('chips');
+  chips.innerHTML=topics.map(function(t,i){return '<button class="chip" aria-pressed="'+(i==0)+'">'+t+'</button>'}).join('');
+  chips.addEventListener('click',function(e){
+    var c=e.target.closest('.chip');if(!c)return;
+    chips.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',b===c)});
+    var t=c.textContent,all=t==='Tất cả',cards=document.querySelectorAll('.ev');
+    cards.forEach(function(el){
+      var ok=all||el.dataset.tags.indexOf(t)>-1;
+      if(ok){el.classList.remove('gone');void el.offsetWidth;el.classList.remove('out')}
+      else{el.classList.add('out');setTimeout(function(){if(el.classList.contains('out'))el.classList.add('gone')},350)}
+    });
+  });
+
+  // checklist
+  var boxes=document.querySelectorAll('.check input'),bar=document.getElementById('bar'),pt=document.getElementById('pt');
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});
+    bar.style.transform='scaleX('+(n/boxes.length)+')';pt.textContent=n+' / '+boxes.length+' mục'+(n===boxes.length?' ✨ Xong rồi!':'')}
+  boxes.forEach(function(b){b.addEventListener('change',function(e){if(b.checked){var r=b.nextElementSibling.getBoundingClientRect();burst(r.left+15,r.top+15)}upd()})});
+})();
+</script>
+</body>
+</html>
